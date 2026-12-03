@@ -15,6 +15,13 @@ The `coe` and `coe-ios` plugins (marketplace `claudecoe`, github.com/allerhed/Cl
 - Git: single developer on `main`, no branches/PRs/CI. Commit only after verification, small commits, imperative message with the ID (`F08: archive clubs without orphaning shots`), then `git push`. Never commit DerivedData, `.DS_Store`, secrets, StoreKit codes; no force-push.
 - Never: copy ShotVision code, assets or screenshots (clean-room); add third-party deps without asking; change spec contracts/schemas (only `planner`, after owner approval); present a plausible number or good-looking screen as a validated launch monitor.
 
+## Autonomy
+Owner policy 2026-12-03 (`/coe:chunk` "Autonomy"):
+- Push: auto: push after the close commit when the gate is green and no blocking or CISO critical/high finding is open.
+- Owner-review log: `docs/owner-review.md` (newest first; per chunk: commit, decisions taken on the owner's behalf, NOT RUN items, parked questions).
+- Ask the owner only for: irreversible actions, security/privacy weakening, money or paid services, new dependencies, product direction/pricing, legal text, prd↔spec conflicts. Everything else: decide, log, continue.
+- Queue: `/coe:chunk queue [N]` picks from `PLAN.md` (skip **You** and `Dev` items: `Dev` needs a physical iPhone).
+
 ## Commands
 - Verify (gate): `scripts/verify.sh` (swiftlint --strict, swiftformat --lint, package tests, l10n parity + usage, no-upload audit, build, unit tests, harness separation); `scripts/verify.sh --ui` adds UI tests and runs for any UI change. Default simulator `iPhone 17` (override `SIM_NAME`). Scripts set `DEVELOPER_DIR` themselves.
 - Verify log: `build/verify.log` (grep/tail it; never dump raw xcodebuild output).
