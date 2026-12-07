@@ -21,7 +21,7 @@ Owner policy 2026-12-03 (`/coe:chunk` "Autonomy"):
 - Owner-review log: `docs/owner-review.md` (newest first; per chunk: commit, decisions taken on the owner's behalf, NOT RUN items, parked questions).
 - Ask the owner only for: irreversible actions, security/privacy weakening, money or paid services, new dependencies, product direction/pricing, legal text, prd↔spec conflicts. Everything else: decide, log, continue.
 - Queue: `/coe:chunk queue [N]` picks from `PLAN.md` (skip **You** and `Dev` items: `Dev` needs a physical iPhone).
-- Review cadence: milestone (owner 2026-12-07, `/coe:chunk` "Review cadence"): per chunk only self-review + gate (gate-file diffs too: the CISO reviews them first at the review point); the routing table's reviewers run at each review point (milestone or stage end, or every 8 chunks); non-blocking findings are fixed in place if under ~15 min, else go to `## Hardening backlog` in the plan file, never new chunks.
+- Review cadence: milestone (owner 2026-12-07, `/coe:chunk` "Review cadence"): per chunk only self-review + gate (gate-file diffs too: the CISO reviews them first at the review point); the routing table's reviewers run at each review point (milestone or stage end only, never per chunk); non-blocking findings are fixed in place if under ~15 min, else go to `## Hardening backlog` in the plan file, never new chunks.
 
 ## Commands
 - Verify (gate): `scripts/verify.sh` (swiftlint --strict, swiftformat --lint, package tests, l10n parity + usage, no-upload audit, build, unit tests, harness separation); `scripts/verify.sh --ui` adds UI tests and runs for any UI change. Default simulator `iPhone 17` (override `SIM_NAME`). Scripts set `DEVELOPER_DIR` themselves.
